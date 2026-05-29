@@ -1,0 +1,102 @@
+name: EvropaStates
+version: 1.0.0
+main: me.evropa.states.EvropaStates
+api-version: '1.21'
+folia-supported: true
+description: Global states plugin for EVROPA MC
+authors: [evropmc]
+
+depend: [WorldGuard]
+softdepend: [LuckPerms, DiscordSRV, BlueMap, BMMarker]
+
+commands:
+  state:
+    description: State management
+    usage: /state [help|create|menu|invite|kick|...]
+    aliases: []
+  province:
+    description: Province management
+    usage: /province <subcommand>
+  sc:
+    description: State chat
+    usage: /sc <message>
+  market:
+    description: Market price list
+    usage: /market
+  marketmenu:
+    description: Market management (admin/spawn leader)
+    usage: /marketmenu
+  statesadmin:
+    description: Admin panel for EvropaStates
+    usage: /statesadmin [subcommand]
+    aliases: [stateadmin]
+    permission: evropastates.admin.view
+
+permissions:
+
+  # ── Полный доступ (OP) ──────────────────────────────────────────────────────
+  evropastates.admin:
+    description: "Полный административный доступ (все суб-пермишины включены)"
+    default: op
+    children:
+      evropastates.admin.provinces: true
+      evropastates.admin.states: true
+      evropastates.admin.members: true
+      evropastates.admin.economy: true
+      evropastates.admin.view: true
+
+  # ── Суб-пермишины (можно выдавать по отдельности через LuckPerms) ───────────
+
+  evropastates.admin.view:
+    description: "Просмотр информации о государствах и провинциях (readonly)"
+    default: false
+    # Доступные команды:
+    # /statesadmin listprovinces, provinceinfo
+    # /statesadmin liststates, stateinfo, listmembers, statestats
+    # /statesadmin (открыть GUI меню)
+
+  evropastates.admin.provinces:
+    description: "Управление провинциями: регистрация, переименование, смена типа, мэры"
+    default: false
+    children:
+      evropastates.admin.view: true
+    # Доступные команды:
+    # /statesadmin register, rename, removefrstate
+    # /statesadmin setmayor, removemayor, setcapital
+    # /statesadmin claim, release, settype
+    # /statesadmin treasury province
+    # /statesadmin sync, evmcdetail, evmcsync
+
+  evropastates.admin.states:
+    description: "Управление государствами: создание, удаление, переименование, цвет, MOTD"
+    default: false
+    children:
+      evropastates.admin.view: true
+    # Доступные команды:
+    # /statesadmin createstate, deletestate, renamestate
+    # /statesadmin setcolor, setmotd
+    # /statesadmin setspawnleader
+
+  evropastates.admin.members:
+    description: "Управление участниками: смена главы, назначение замов, добавление/исключение"
+    default: false
+    children:
+      evropastates.admin.view: true
+    # Доступные команды:
+    # /statesadmin setleader, setdeputy
+    # /statesadmin addmember, removemember
+
+  evropastates.admin.economy:
+    description: "Управление экономикой: казна государств и провинций, налоги, аренда, курс"
+    default: false
+    children:
+      evropastates.admin.view: true
+    # Доступные команды:
+    # /statesadmin give, take
+    # /statesadmin collecttax, setrate, freerent
+    # /statesadmin treasury province
+
+  # ── Игровые пермишины ────────────────────────────────────────────────────────
+  evropastates.state.create:
+    description: Разрешение на создание государства
+    default: true

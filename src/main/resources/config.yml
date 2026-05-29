@@ -1,0 +1,60 @@
+# EvropaStates config
+
+# Мир провинций
+province-world: "world"
+
+database:
+  type: sqlite
+  file: evropastates.db
+
+bluemap:
+  enabled: true
+  details:
+    province-owned:
+        - "<b>{state}</b>"
+        - "{motd}"
+        - "────────────"
+        - "Основан: {created}"
+        - "Казна: {state_treasury}"
+        - "Тип: {province_type}"
+        - "────────────"
+        - "Глава: {leader}"
+        - "Мэр: {mayor}"
+        - "Граждане ({member_count}): {members}"
+    province-neutral:
+      - "{province} Нейтральная территория"
+    sea-owned:
+        - "<b>{state}</b>"
+        - "{motd}"
+        - "────────────"
+        - "Основан: {created}"
+        - "Казна: {state_treasury}"
+        - "Тип: Морская территория"
+        - "────────────"
+        - "Глава: {leader}"
+        - "Граждане ({member_count}): {members}"
+
+taxes:
+  province-with-mayor: 10
+  province-no-mayor: 20
+  sea-territory: 15
+  spawn-rental: 5
+
+colonies:
+  # Maximum gap between two owned land province borders to count as land-connected.
+  land-connection-distance: 2.0
+
+prices:
+  claim-province: 30
+  create-sea-territory: 50
+  create-state: 100
+
+spawn:
+  size: 300
+  leader: ""
+
+capital-transfer-cooldown: 36
+
+discord:
+  webhook-url: ""
+  state-events: true
